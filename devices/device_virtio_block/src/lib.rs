@@ -147,6 +147,10 @@ pub struct DiskOption {
     /// Specify whether to cache reads/writes.
     #[serde(default)]
     pub dontcache: bool,
+
+    /// DiamaneOS: open the disk as raw, never guessing its format from its contents (a filesystem VM's card).
+    #[serde(default)]
+    pub raw: bool,
 }
 
 impl Default for DiskOption {
@@ -168,6 +172,7 @@ impl Default for DiskOption {
             bootindex: None,
             pci_address: None,
             dontcache: false,
+            raw: false,
         }
     }
 }
@@ -208,6 +213,11 @@ impl VirtioDeviceModule for DiskOption {
         Ok(jail)
     }
 }
+
+// DiamaneOS: the test of DiskOption::raw (our own file).
+#[cfg(test)]
+#[path = "diamaneos_raw_test.rs"]
+mod diamaneos_raw_test;
 
 #[cfg(test)]
 mod tests {

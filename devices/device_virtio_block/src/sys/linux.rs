@@ -64,15 +64,20 @@ pub fn check_dontcache_support(fd: RawDescriptor, write: bool) -> bool {
 impl DiskOption {
     /// Open the specified disk file.
     pub fn open(&self) -> anyhow::Result<Box<dyn DiskFile>> {
-        disk::open_disk_file(disk::DiskFileParams {
+        let params = disk::DiskFileParams {
             path: self.path.clone(),
             is_read_only: self.read_only,
             is_sparse_file: self.sparse,
             is_direct: self.direct,
             lock: self.lock,
             ..Default::default()
-        })
-        .context("open_disk_file failed")
+        };
+        // DiamaneOS: a filesystem VM's card is never parsed on the host (DiskOption::raw).
+        if self.raw {
+            disk::open_raw_disk_file(params).context("open_raw_disk_file failed")
+        } else {
+            disk::open_disk_file(params).context("open_disk_file failed")
+        }
     }
 }
 
