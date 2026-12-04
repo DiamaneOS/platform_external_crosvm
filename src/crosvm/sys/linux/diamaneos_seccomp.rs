@@ -143,6 +143,8 @@ pub const ALLOWED: &[(libc::c_long, &str)] = &[
     (libc::SYS_pwrite64, "pwrite64"),
     (libc::SYS_preadv, "preadv"),
     (libc::SYS_pwritev, "pwritev"),
+    (libc::SYS_preadv2, "preadv2"),
+    (libc::SYS_pwritev2, "pwritev2"),
     (libc::SYS_lseek, "lseek"),
     (libc::SYS_close, "close"),
     (libc::SYS_dup, "dup"),
